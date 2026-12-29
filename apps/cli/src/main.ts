@@ -1,7 +1,9 @@
 import { ConfigError, readConfig, tracing } from "@readystate/config";
 
 async function main(command: string | undefined) {
+
   const commands = ["chat", "structured", "embeddings", "similarity"];
+
   if (command !== "smoke" && !commands.includes(command ?? "")) {
     console.log("Choose " + commands.join(", ") + " or smoke");
     process.exitCode = 1;
@@ -11,12 +13,16 @@ async function main(command: string | undefined) {
     ...process.env,
     LANGSMITH_TRACING: process.env.LANGSMITH_TRACING ?? "false",
   });
+
   // Set both flags before loading LangChain to neutralize legacy opt-ins.
   process.env.LANGSMITH_TRACING = process.env.LANGCHAIN_TRACING_V2 =
     config.LANGSMITH_TRACING;
+
   if (config.LANGSMITH_TRACING === "true")
     process.env.LANGSMITH_PROJECT = config.LANGSMITH_PROJECT;
+
   const { generate, embedExample } = await import("@readystate/ai");
+
   for (const action of command === "smoke" ? commands.slice(0, 3) : [command]) {
     const output =
       action === "chat" || action === "structured"
@@ -25,6 +31,7 @@ async function main(command: string | undefined) {
     console.log(JSON.stringify(output, null, 2));
   }
 }
+
 main(process.argv[2]).catch((error) => {
   console.error(
     error instanceof ConfigError

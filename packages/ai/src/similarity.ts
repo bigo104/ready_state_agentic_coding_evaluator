@@ -15,11 +15,26 @@ export const documents = [
 export const query =
   "How do I recover the last healthy release after a bad container rollout?";
 
+/**
+ * Calculates the cosine similarity between two numeric vectors.
+ *
+ * The result is the dot product divided by the product of both vectors'
+ * magnitudes. Values closer to `1` indicate similar direction, `0` indicates
+ * orthogonality, and `-1` indicates opposite direction. Both vectors must
+ * have the same nonzero magnitude; otherwise this function throws a
+ * `RangeError`.
+ *
+ * @see https://en.wikipedia.org/wiki/Cosine_similarity
+ */
 export function cosine(a: number[], b: number[]) {
   if (a.length !== b.length) throw new RangeError("Vector dimensions differ");
+
   let dot = 0,
     left = 0,
     right = 0;
+
+  // Accumulate the dot product and squared 
+  // magnitudes for cosine similarity.
   for (const [i, x] of a.entries()) {
     const y = b[i]!;
     dot += x * y;

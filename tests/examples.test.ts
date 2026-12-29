@@ -41,8 +41,8 @@ beforeEach(() => {
   vi.stubEnv("OPENAI_EMBEDDING_DIMENSIONS", "3");
   vi.stubEnv("OPENAI_CHAT_MODEL", undefined);
   vi.stubEnv("OPENAI_EMBEDDING_MODEL", undefined);
-  vi.spyOn(console, "log").mockImplementation(() => {});
-  vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.spyOn(console, "log").mockImplementation(() => { });
+  vi.spyOn(console, "error").mockImplementation(() => { });
 });
 afterEach(() => {
   vi.restoreAllMocks();

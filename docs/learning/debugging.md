@@ -3,7 +3,7 @@
 Start the Offline tests launch configuration in VS Code. Use these breakpoints in order.
 
 1. In packages/config/src/index.ts stop after safeParse. Check success and issue paths. Avoid expanding environment objects containing secrets.
-2. In packages/ai/src/index.ts stop at response.clone inside measure. Inspect status and then usage. The original body remains available to the SDK.
+2. In packages/ai/src/openai.ts step through createChatClient or createEmbeddingClient. Stop at response.clone inside createConfiguration and inspect metrics.status and metrics.usage. The original body remains available to the SDK.
 3. Stop at assessment.parse or at the vector length check. Inspect dimensions, batch count and a small slice only.
 4. In packages/ai/src/similarity.ts stop at the score calculation. Compare dot and magnitudes, then inspect sorted IDs in embedExample. The mocked ranking test deliberately makes database the best match.
 5. In apps/cli/src/main.ts inspect output before serialization during an explicitly selected live demo.
