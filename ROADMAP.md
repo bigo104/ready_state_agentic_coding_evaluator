@@ -1,11 +1,12 @@
 # Implementation roadmap
 
-Only 00 and 01 are complete. Subsequent numbering is a proposed sequence. Each phase needs separate authorization.
+Phases 00 through 01.5 are complete. Subsequent numbering is a proposed sequence. Each phase needs separate authorization.
 
 | Phase | Outcome                                                                                                        |
 | ----- | -------------------------------------------------------------------------------------------------------------- |
 | 00    | Workspaces, strict toolchain, local Compose and debugging                                                      |
 | 01    | Hosted Responses, structured output, embeddings and in-memory ranking                                          |
+| 01.5  | AI execution walkthroughs, vector mathematics and offline debugging                                            |
 | 02    | Qdrant collection compatibility, synthetic ingestion, stable IDs, persistence and attributed query             |
 | 03    | Safe file loading, chunking, incremental sync, stale removal, filters, context budget and retrieval evaluation |
 | 04    | Application observations, optional LangSmith tracing, datasets, evaluators and experiment comparisons          |

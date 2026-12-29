@@ -2,24 +2,36 @@ import { ChatOpenAI, OpenAIEmbeddings } from "@langchain/openai";
 import { chat, embeddings, readConfig } from "@readystate/config";
 import type { RequestMetrics } from "./metrics.js";
 
+// LangChain passes these options to the OpenAI SDK. Building the options
+// captures this operation's metrics reference without making a request.
 function createConfiguration(metrics: RequestMetrics) {
   return {
     baseURL: "https://api.openai.com/v1",
     fetch: async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
+      // The SDK calls this hook when LangChain invokes a model method.
+      // Delegate to global fetch (mocked in tests). HTTP errors still return
+      // a Response, so record status before deciding whether to read JSON.
       const response = await fetch(input, init);
       metrics.status = response.status;
       if (response.ok) {
-        // LangChain returns only vectors for embeddings. Read a copy so the
-        // SDK can still consume the original response.
+        // A body stream can be consumed once. clone() branches it before
+        // json() drains our copy. This buffers extra data for small demos.
+        // OpenAI supplies usage alongside the payload. LangChain's embedding
+        // methods expose only the vectors, so capture usage here when present.
         const body = await response.clone().json();
         metrics.usage = body.usage;
         metrics.responseModel = body.model;
       }
+      // The SDK parses the original body (including error responses).
+      // LangChain converts the SDK result to a message or embedding arrays.
       return response;
     },
   };
 }
 
+// Validate only chat settings and select Responses. Each factory call starts
+// with just the requested model. Return the very object the hook will update
+// so measure() can observe those writes after the callback settles.
 export function createChatClient() {
   const { OPENAI_API_KEY: apiKey, OPENAI_CHAT_MODEL: model } = readConfig(chat);
   const metrics: RequestMetrics = { model };
@@ -34,6 +46,10 @@ export function createChatClient() {
   return { client, metrics };
 }
 
+// Each single, batch or query call gets fresh metrics and a client configured
+// for floating-point vectors. Return dimensions for local shape validation.
+// One metrics object records one response at a time. If a larger batch splits,
+// subsequent responses can overwrite these fields without summing token counts.
 export function createEmbeddingClient() {
   const {
     OPENAI_API_KEY: apiKey,

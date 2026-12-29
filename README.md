@@ -1,6 +1,6 @@
 # ReadyState
 
-A TypeScript learning project for an engineering platform with independent implementation, review, release and analysis roles. Phases 00 and 01 provide a CLI, synthetic examples and local infrastructure.
+A TypeScript learning project for an engineering platform with independent implementation, review, release and analysis roles. See the [Phase 01.5 learning guide](docs/phases/01.5.md) for the AI debugging exercises. Phases 00 and 01 provide a CLI, synthetic examples and local infrastructure.
 
 ## First run
 
