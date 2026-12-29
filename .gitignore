@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+.DS_Store
+.env*
+!.env.example
+.aws/
+*.pem
+*.key
+*.p12
+credentials*
+secrets/
+*.sqlite*
+workspace/worktrees/*
+!workspace/worktrees/README.md

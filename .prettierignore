@@ -1,0 +1,9 @@
+dist/
+**/dist/
+coverage/
+workspace/worktrees/
+package-lock.json
+.env*
+.aws/
+secrets/
+credentials*

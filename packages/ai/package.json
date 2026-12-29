@@ -1,0 +1,17 @@
+{
+  "name": "@readystate/ai",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "types": "./src/index.ts",
+    "readystate": "./src/index.ts",
+    "default": "./dist/index.js"
+  },
+  "dependencies": {
+    "@readystate/config": "*",
+    "@langchain/core": "1.5.7",
+    "@langchain/openai": "1.9.1",
+    "zod": "4"
+  }
+}
