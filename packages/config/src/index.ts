@@ -45,4 +45,41 @@ export function readConfig<T>(
   return result.data;
 }
 
-export class ConfigError extends Error { }
+export class ConfigError extends Error {}
+
+// Collection inspection needs the embedding space but no provider credentials.
+export const storage = embeddings.omit({ OPENAI_API_KEY: true }).extend({
+  QDRANT_URL: z
+    .url()
+    .refine((value) => {
+      const url = new URL(value);
+      return (
+        url.protocol === "http:" &&
+        ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname) &&
+        url.pathname === "/" &&
+        !url.username &&
+        !url.password &&
+        !url.search &&
+        !url.hash
+      );
+    })
+    .default("http://127.0.0.1:6333"),
+  QDRANT_COLLECTION: z
+    .string()
+    .regex(/^[a-zA-Z0-9_-]+$/)
+    .default("readystate_dev"),
+});
+export const splitting = z
+  .object({
+    RAG_CHUNK_SIZE: z.coerce.number().int().positive().default(1000),
+    RAG_CHUNK_OVERLAP: z.coerce.number().int().nonnegative().default(150),
+  })
+  .refine((v) => v.RAG_CHUNK_OVERLAP < v.RAG_CHUNK_SIZE, {
+    path: ["RAG_CHUNK_OVERLAP"],
+  });
+export const searchSettings = z.object({
+  RAG_TOP_K: z.coerce.number().int().min(1).max(100).default(5),
+});
+export const contextSettings = z.object({
+  RAG_CONTEXT_CHARS: z.coerce.number().int().min(2).max(100000).default(6000),
+});

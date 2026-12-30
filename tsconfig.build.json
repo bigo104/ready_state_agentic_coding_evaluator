@@ -1,8 +1,17 @@
 {
   "files": [],
   "references": [
-    { "path": "packages/config" },
-    { "path": "packages/ai" },
-    { "path": "apps/cli" }
+    {
+      "path": "packages/config"
+    },
+    {
+      "path": "packages/ai"
+    },
+    {
+      "path": "packages/rag"
+    },
+    {
+      "path": "apps/cli"
+    }
   ]
 }

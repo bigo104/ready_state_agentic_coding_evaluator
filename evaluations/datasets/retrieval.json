@@ -1,0 +1,29 @@
+[
+  ["Which cleanup runs when TaskTimeline switches tasks?", ["react"]],
+  ["Where should the selected row live in Redux Toolkit?", ["redux"]],
+  ["How does Quartz-17 refresh a stale list after a mutation?", ["rtk-query"]],
+  ["What happens to a rejected async middleware promise?", ["express"]],
+  ["How can nested GraphQL field lookups avoid N+1 queries?", ["apollo"]],
+  ["When should an idle socket be disconnected?", ["websocket"]],
+  [
+    "Why does filtering only on status miss the leftmost index prefix?",
+    ["mysql"]
+  ],
+  ["How do I roll back an ECS deployment?", ["ecs"]],
+  ["Which listener handles the activity path?", ["alb"]],
+  [
+    "How should an operator recover from UPDATE_ROLLBACK_FAILED?",
+    ["cloudformation"]
+  ],
+  [
+    "How does ReadyState handle failed deployments?",
+    ["ecs", "cloudformation", "release"]
+  ],
+  ["How can I restore the previous healthy container revision?", ["ecs"]],
+  [
+    "Why might the activity feed show duplicates after reconnecting or navigating?",
+    ["react", "websocket"]
+  ],
+  ["What is the payroll tax rate for this company?", []],
+  ["Which Kubernetes namespace hosts the billing system?", []]
+]

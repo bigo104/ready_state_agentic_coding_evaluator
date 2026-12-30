@@ -3,6 +3,8 @@ export interface RequestMetrics {
   responseModel?: string;
   status?: number;
   usage?: unknown;
+  requests?: number;
+  usageByRequest?: unknown[];
 }
 
 /**

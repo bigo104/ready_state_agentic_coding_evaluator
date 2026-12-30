@@ -1,10 +1,13 @@
 import { ConfigError, readConfig, tracing } from "@readystate/config";
 
 async function main(command: string | undefined) {
-
   const commands = ["chat", "structured", "embeddings", "similarity"];
 
-  if (command !== "smoke" && !commands.includes(command ?? "")) {
+  if (
+    !command?.startsWith("rag:") &&
+    command !== "smoke" &&
+    !commands.includes(command ?? "")
+  ) {
     console.log("Choose " + commands.join(", ") + " or smoke");
     process.exitCode = 1;
     return;
@@ -21,6 +24,10 @@ async function main(command: string | undefined) {
   if (config.LANGSMITH_TRACING === "true")
     process.env.LANGSMITH_PROJECT = config.LANGSMITH_PROJECT;
 
+  if (command?.startsWith("rag:")) {
+    const { runRag } = await import("./rag.js");
+    return runRag(command, process.argv.slice(3));
+  }
   const { generate, embedExample } = await import("@readystate/ai");
 
   for (const action of command === "smoke" ? commands.slice(0, 3) : [command]) {

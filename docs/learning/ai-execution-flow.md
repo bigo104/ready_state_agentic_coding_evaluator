@@ -152,6 +152,6 @@ Expected successful path with current fixtures, one run per command, valid confi
 | `npm run demo:embeddings` | 2 embedDocuments + 1 embedQuery |               0 |               3 |    1 + 2 + 1 = 4 |
 | `npm run demo:similarity` | 1 embedDocuments + 1 embedQuery |               0 |               2 |        3 + 1 = 4 |
 
-The current document groups each fit in one HTTP batch. The factories set `maxRetries: 0`. Larger groups could split across POSTs and enabling retries could add attempts. A failed call can stop subsequent operations. Count physical requests at the fetch hook. One metrics line counts a logical operation, and the shared fields would be overwritten by multiple responses within that operation. Cloning a response creates no extra request.
+The current document groups each fit in one HTTP batch. The factories set `maxRetries: 0`. Larger groups could split across POSTs and enabling retries could add attempts. A failed call can stop subsequent operations. Count physical requests at the fetch hook. One metrics line counts a logical operation, and usageByRequest retains available usage across responses. The status and responseModel fields describe individual responses. Cloning a response creates no extra request.
 
 The per-operation timer begins after factory setup and ends when the report is built. The similarity timer spans setup, the sequential requests, metric logging, preview creation and [local ranking](vector-mathematics.md). It excludes printing the final CLI result. The embeddings branch returns no outer duration.

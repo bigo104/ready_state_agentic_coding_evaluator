@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@readystate/ai": "*",
-    "@readystate/config": "*"
+    "@readystate/config": "*",
+    "@readystate/rag": "*"
   }
 }

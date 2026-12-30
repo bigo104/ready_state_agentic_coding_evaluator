@@ -1,6 +1,6 @@
 # System boundaries
 
-Today the CLI reads configuration, invokes hosted OpenAI through packages/ai and prints measured results. Storage services are independent. Only apps/cli, packages/config and packages/ai have manifests. Other directories describe future work.
+The CLI reads packages/config and loads packages/ai for hosted OpenAI examples. Phase 02 adds packages/rag for approved fixtures, local Qdrant storage, retrieval, citations and evaluation. The original examples remain independent of storage. MySQL is available for future work.
 
 ## Intended execution
 

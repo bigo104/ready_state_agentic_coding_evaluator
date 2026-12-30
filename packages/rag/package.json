@@ -1,0 +1,18 @@
+{
+  "name": "@readystate/rag",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": {
+    "types": "./src/index.ts",
+    "readystate": "./src/index.ts",
+    "default": "./dist/index.js"
+  },
+  "dependencies": {
+    "@readystate/ai": "*",
+    "@readystate/config": "*",
+    "@qdrant/js-client-rest": "1.16.2",
+    "@langchain/textsplitters": "1.0.2",
+    "zod": "4"
+  }
+}

@@ -94,3 +94,5 @@ export async function embedExample(similarity: boolean) {
     search,
   };
 }
+
+export { createChatClient, createEmbeddingClient, measure };

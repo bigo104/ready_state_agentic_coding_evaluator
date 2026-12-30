@@ -11,6 +11,7 @@ function createConfiguration(metrics: RequestMetrics) {
       // The SDK calls this hook when LangChain invokes a model method.
       // Delegate to global fetch (mocked in tests). HTTP errors still return
       // a Response, so record status before deciding whether to read JSON.
+      metrics.requests = (metrics.requests ?? 0) + 1;
       const response = await fetch(input, init);
       metrics.status = response.status;
       if (response.ok) {
@@ -20,6 +21,9 @@ function createConfiguration(metrics: RequestMetrics) {
         // methods expose only the vectors, so capture usage here when present.
         const body = await response.clone().json();
         metrics.usage = body.usage;
+        // Retain every reported usage when LangChain splits a document batch.
+        if (body.usage != null)
+          (metrics.usageByRequest ??= []).push(body.usage);
         metrics.responseModel = body.model;
       }
       // The SDK parses the original body (including error responses).
@@ -48,8 +52,6 @@ export function createChatClient() {
 
 // Each single, batch or query call gets fresh metrics and a client configured
 // for floating-point vectors. Return dimensions for local shape validation.
-// One metrics object records one response at a time. If a larger batch splits,
-// subsequent responses can overwrite these fields without summing token counts.
 export function createEmbeddingClient() {
   const {
     OPENAI_API_KEY: apiKey,

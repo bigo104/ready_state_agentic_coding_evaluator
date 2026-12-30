@@ -1,0 +1,3 @@
+ReadyState staging release ledger
+
+The fictional ledger retains the last healthy revision, image digest and target group for each completed deployment. A failed rollout leaves that entry intact. The operator records the incident next to the attempted revision and checks the ECS recovery guide or stack rollback procedure according to which system initiated the update.
