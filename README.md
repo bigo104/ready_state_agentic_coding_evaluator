@@ -72,3 +72,25 @@ npm run test:rag:live
 - Search sends the question for one embedding. Its optional second argument filters by document ID. Evaluation runs 15 such queries without chat. Ask and the live test also send selected evidence to ChatOpenAI when available.
 - Defaults are RAG_CHUNK_SIZE=1000, RAG_CHUNK_OVERLAP=150, RAG_TOP_K=5 and RAG_CONTEXT_CHARS=6000. Text limits count UTF-16 code units. Use a new collection when changing embedding model or dimensions. See [collection compatibility](docs/learning/qdrant-fundamentals.md).
 - CLI scripts run through tsx without rebuilding. Keep tracing disabled unless approved. Never put private content into fixture files or questions.
+
+## Phase 02.5 — hybrid retrieval
+
+See the [walkthrough](docs/learning/hybrid-retrieval.md) and [verification notes](docs/phases/02.5.md). Keep `QDRANT_HYBRID_COLLECTION=readystate_hybrid_dev` separate from Phase 02. Start with local Qdrant and these keyless commands.
+
+```sh
+npm run rag:hybrid:init
+npm run rag:hybrid:status
+npm run rag:search -- --strategy sparse "deployment rollback"
+```
+
+Initialization reuses compatible vectors. If any are missing, `npm run rag:hybrid:init -- --embed-missing` can incur embedding charges. Set `RAG_CANDIDATE_LIMIT` (default 20) at least as high as `RAG_TOP_K` and at least 5 for comparison.
+
+These commands can also incur OpenAI embedding charges.
+
+```sh
+npm run rag:search -- --strategy dense "deployment rollback"
+npm run rag:search -- --strategy hybrid "deployment rollback"
+npm run rag:compare
+```
+
+Explicit strategies use the experimental collection. Omitting the strategy retains the original dense collection. Comparison runs 25 questions without generation and shares query embeddings between dense and hybrid.

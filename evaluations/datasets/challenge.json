@@ -1,0 +1,21 @@
+[
+  ["Which columns lead idx_lantern_42?", ["mysql"]],
+  ["What does api.util.invalidateTags refresh?", ["rtk-query"]],
+  ["Which path checks copper-events target health?", ["alb"]],
+  ["What is the Beacon-23 heartbeat interval?", ["websocket"]],
+  [
+    "How do I stop abandoned screens from continuing to receive updates?",
+    ["react"]
+  ],
+  ["What survives a bad rollout in the release ledger?", ["release", "ecs"]],
+  [
+    "How do we coordinate service recovery with a stack rollback?",
+    ["ecs", "cloudformation"]
+  ],
+  [
+    "Which state belongs in a UI slice and which belongs in the query cache?",
+    ["redux", "rtk-query"]
+  ],
+  ["What is the production listener priority for /billing/*?", []],
+  ["What is the Aurora backup retention period?", []]
+]

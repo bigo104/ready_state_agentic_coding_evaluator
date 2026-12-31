@@ -1,6 +1,6 @@
 # ReadyState project state
 
-Phases 00 and 01 implemented. [Phase 01.5](docs/phases/01.5.md) educational documentation complete. [Phase 02](docs/phases/02.md) implemented. Phase 03 remains unstarted. See [roadmap](ROADMAP.md) for all remaining work and [architecture](docs/architecture/overview.md) for intended boundaries.
+Phases 00 and 01 implemented. [Phase 01.5](docs/phases/01.5.md) educational documentation complete. [Phase 02](docs/phases/02.md) implemented. [Phase 02.5](docs/phases/02.5.md) implemented. Phase 03 remains unstarted. See [roadmap](ROADMAP.md) for all remaining work and [architecture](docs/architecture/overview.md) for intended boundaries.
 
 - Node 24.17.0, npm 11.13.0, TypeScript 6.0.3, tsx, ESLint 10, typescript-eslint, Prettier 3 and Vitest 5. Exact versions in package-lock.json.
 - Four private ESM workspaces. Zod 4 checks feature settings and structured output. LangChain core 1.5.7 and OpenAI 1.9.1 provide Responses and embeddings. Hosted OpenAI only. No local inference. Tracing defaults off.
@@ -30,3 +30,9 @@ During Phase 01.5, npm run verify passed type checking and linting, then stopped
 Workspace dependencies resolved. Type checking, linting, formatting check, six mocked tests and compilation passed. Docker Compose configuration validated. Blank-key checks reached the configuration guard for all demos and smoke tests. Git ignore checks covered environment files, AWS credentials and private keys.
 
 Live OpenAI and tracing remain untested. Containers were not started and runtime health and persistence are unverified. No AWS operations or deployments. Persistent retrieval was added in Phase 02. Agents, graph, MCP servers and UI remain future work.
+
+## Phase 02.5 — hybrid fixture retrieval
+
+The [experimental collection](docs/learning/hybrid-retrieval.md) uses native Qdrant BM25, one IDF modifier, named cosine vectors and RRF. Reuse-only initialization copied all 12 local points without OpenAI calls. Phase 02 stayed read-only. Explicit strategies use the experiment. Existing default searches retain the original collection.
+
+Type checking, lint, 20 offline tests, compilation and isolated Docker integration passed. Repository verification stops at the existing MySQL fixture newline difference. The [phase notes](docs/phases/02.5.md) record runtime checks and outstanding paid validation. No live quality comparison has been made.

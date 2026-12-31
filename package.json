@@ -35,7 +35,10 @@
     "rag:ask": "npm run dev -- rag:ask",
     "rag:evaluate": "npm run dev -- rag:evaluate",
     "test:qdrant": "node --conditions=readystate --import tsx tests/qdrant.integration.ts",
-    "test:rag:live": "npm run dev -- rag:live"
+    "test:rag:live": "npm run dev -- rag:live",
+    "rag:hybrid:init": "npm run dev -- rag:hybrid:init",
+    "rag:hybrid:status": "npm run dev -- rag:hybrid:status",
+    "rag:compare": "npm run dev -- rag:compare"
   },
   "devDependencies": {
     "@types/node": "24",

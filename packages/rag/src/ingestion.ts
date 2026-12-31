@@ -48,7 +48,7 @@ async function removeChunks(store: Store, rows: Chunk[]) {
   return rows.length;
 }
 
-async function embedChunks(
+export async function embedChunks(
   chunks: Chunk[],
   { embeddingModel, embeddingDimensions }: Store,
   summary: { requests: number; usageByRequest: unknown[] },

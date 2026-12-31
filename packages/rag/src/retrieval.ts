@@ -5,7 +5,7 @@ import { checkCollection, owned } from "./collection.js";
 import { payload, type Chunk } from "./chunker.js";
 
 export type Hit = Chunk & { score: number };
-type Filter = Partial<
+export type Filter = Partial<
   Pick<Chunk, "documentId" | "documentType" | "sourcePath">
 >;
 export async function retrieve(
@@ -16,6 +16,34 @@ export async function retrieve(
   if (!question.trim()) throw new RagError("Provide a nonempty question");
   const { RAG_TOP_K: limit } = readConfig(searchSettings);
   await checkCollection(store);
+  const { query, metrics, embeddingMs } = await embedQuestion(store, question);
+  const embedded = performance.now();
+  const must = conditions(filter);
+  // Qdrant performs cosine ranking. Return payloads in server order without vectors.
+  const { points } = await store.client.query(store.name, {
+    query,
+    limit,
+    filter: { must },
+    with_payload: true,
+    with_vector: false,
+  });
+  const retrievalMs = performance.now() - embedded;
+  const hits = points.map((p) => ({
+    ...payload.parse(p.payload),
+    score: p.score,
+  }));
+  return {
+    question,
+    strategy: "dense",
+    scoreType: "cosine",
+    hits,
+    embeddingMs,
+    retrievalMs,
+    usage: metrics.usage,
+  };
+}
+
+export async function embedQuestion(store: Store, question: string) {
   const { client, metrics, dimensions } = createEmbeddingClient();
   if (
     store.embeddingDimensions !== dimensions ||
@@ -35,7 +63,19 @@ export async function retrieve(
     return v;
   });
 
-  const embedded = performance.now();
+  return {
+    query,
+    metrics: { ...metrics },
+    embeddingMs: performance.now() - start,
+  };
+}
+export function conditions(filter: Filter) {
+  if (
+    Object.keys(filter).some(
+      (key) => !["documentId", "documentType", "sourcePath"].includes(key),
+    )
+  )
+    throw new RagError("Unsupported metadata filter");
   const must = [
     owned,
     ...Object.entries(filter).map(([key, value]) => ({
@@ -43,24 +83,5 @@ export async function retrieve(
       match: { value },
     })),
   ];
-  // Qdrant performs cosine ranking. Return payloads in server order without vectors.
-  const { points } = await store.client.query(store.name, {
-    query,
-    limit,
-    filter: { must },
-    with_payload: true,
-    with_vector: false,
-  });
-  const retrievalMs = performance.now() - embedded;
-  const hits = points.map((p) => ({
-    ...payload.parse(p.payload),
-    score: p.score,
-  }));
-  return {
-    question,
-    hits,
-    embeddingMs: embedded - start,
-    retrievalMs,
-    usage: metrics.usage,
-  };
+  return must;
 }

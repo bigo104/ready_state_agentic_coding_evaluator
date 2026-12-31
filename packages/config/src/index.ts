@@ -83,3 +83,13 @@ export const searchSettings = z.object({
 export const contextSettings = z.object({
   RAG_CONTEXT_CHARS: z.coerce.number().int().min(2).max(100000).default(6000),
 });
+
+export const hybridStorage = z.object({
+  QDRANT_HYBRID_COLLECTION: z
+    .string()
+    .regex(/^[a-zA-Z0-9_-]+$/)
+    .default("readystate_hybrid_dev"),
+});
+export const candidates = z.object({
+  RAG_CANDIDATE_LIMIT: z.coerce.number().int().positive().max(1000).default(20),
+});

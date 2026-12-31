@@ -1,5 +1,10 @@
 import {
   ask,
+  compare,
+  initializeHybrid,
+  hybridStatus,
+  search,
+  parseStrategy,
   collectionStatus,
   connect,
   evaluate,
@@ -28,7 +33,31 @@ async function execute(action: string, args: string[]) {
       if (result.documentsFailed) process.exitCode = 1;
       return result;
     }
+    case "rag:hybrid:init":
+      if (args.length === 0) return initializeHybrid(store);
+      if (args.length === 1 && question === "--embed-missing")
+        return initializeHybrid(store, "embed-missing");
+      throw new RagError("Only --embed-missing is supported");
+    case "rag:hybrid:status":
+      return hybridStatus(store);
+    case "rag:compare":
+      return compare(store);
     case "rag:search":
+      if (question === "--strategy") {
+        const [, value, text = "", id] = args;
+        if (args.length > 4)
+          throw new RagError(
+            "Quote the question and provide at most one document ID",
+          );
+        return search(
+          store,
+          text,
+          parseStrategy(value),
+          id ? { documentId: id } : {},
+        );
+      }
+      if (args.some((v) => v.startsWith("--strategy")))
+        throw new RagError("Use --strategy NAME before the question");
       return retrieve(store, question, documentId ? { documentId } : {});
     case "rag:ask":
       return ask(store, question);

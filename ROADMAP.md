@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Phases 00 through 02 are complete. Subsequent numbering is a proposed sequence. Each phase needs separate authorization.
+Phases 00 through 02.5 are complete. Subsequent numbering is a proposed sequence. Each phase needs separate authorization.
 
 | Phase | Outcome                                                                                               |
 | ----- | ----------------------------------------------------------------------------------------------------- |
@@ -8,6 +8,7 @@ Phases 00 through 02 are complete. Subsequent numbering is a proposed sequence. 
 | 01    | Hosted Responses, structured output, embeddings and in-memory ranking                                 |
 | 01.5  | AI execution walkthroughs, vector mathematics and offline debugging                                   |
 | 02    | Persistent fixture ingestion, filtered Qdrant search, grounded generation and retrieval evaluation    |
+| 02.5  | Fixture-only hybrid retrieval and comparative evaluation                                              |
 | 03    | Proposed expansion beyond fixtures with repository safety controls and retrieval quality improvements |
 | 04    | Application observations, optional LangSmith tracing, datasets, evaluators and experiment comparisons |
 | 05    | LangChain tool calling, Zod contracts and deterministic authorization                                 |

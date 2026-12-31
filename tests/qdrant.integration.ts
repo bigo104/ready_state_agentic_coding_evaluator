@@ -12,6 +12,8 @@ async function exercise(url: string, phase: string) {
   Object.assign(process.env, {
     QDRANT_URL: url,
     QDRANT_COLLECTION: "fixture_test",
+    QDRANT_HYBRID_COLLECTION: "hybrid_test",
+    RAG_CANDIDATE_LIMIT: "20",
     OPENAI_API_KEY: "offline-test",
     OPENAI_EMBEDDING_MODEL: "text-embedding-3-small",
     OPENAI_EMBEDDING_DIMENSIONS: "3",
@@ -60,6 +62,42 @@ async function exercise(url: string, phase: string) {
   assert(hits[0]?.text.includes("amber-worker:41"));
   assert(hits.every((h) => h.documentId === "ecs"));
   if (phase === "restart") {
+    const { initializeHybrid, search } = await import("@readystate/rag");
+    const baseline = calls;
+    const init = await initializeHybrid(store);
+    assert.equal(init.reused, info.count);
+    assert.equal((await initializeHybrid(store)).reused, info.count);
+    const sparse = await search(store, "amber-worker", "sparse", {
+      documentId: "ecs",
+    });
+    assert(sparse.hits[0]?.text.includes("amber-worker:41"));
+    assert.equal(
+      (await search(store, "zzznomatchxyz", "sparse")).hits.length,
+      0,
+    );
+    assert.equal(calls, baseline);
+    const hybrid = await search(store, "amber-worker", "hybrid", {
+      documentId: "ecs",
+    });
+    assert.equal(hybrid.hits[0]?.score, 1);
+    assert.equal(
+      new Set(hybrid.hits.map((h) => h.chunkId)).size,
+      hybrid.hits.length,
+    );
+    assert(hybrid.hits.every((h) => h.documentId === "ecs"));
+    assert.equal(
+      (await search(store, "amber-worker", "dense")).hits[0]?.documentId,
+      "ecs",
+    );
+    assert.equal((await collectionStatus(store)).count, info.count);
+    const fallback = await search(store, "zzznomatchxyz", "hybrid");
+    assert.equal(fallback.hits[0]?.score, 0.5);
+    const { compare } = await import("@readystate/rag");
+    const beforeComparison = calls;
+    const usage = await compare(store);
+    assert.equal(calls - beforeComparison, 25);
+    assert.equal(usage.requests, 25);
+    assert.equal(usage.reportedTokens, 25);
     // Exercise the actual CLI without a provider key, then force a shorter
     // replacement and confirm that fixture cleanup leaves foreign points alone.
     const output = execFileSync(
