@@ -23,6 +23,7 @@ export async function retrieve(
   )
     throw new RagError("Embedding space changed");
   const start = performance.now();
+
   const query = await measure("rag:query", metrics, async () => {
     const v = await client.embedQuery(question);
     if (
@@ -33,6 +34,7 @@ export async function retrieve(
       throw new RagError("Invalid query vector");
     return v;
   });
+
   const embedded = performance.now();
   const must = [
     owned,
